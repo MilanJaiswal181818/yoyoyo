@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalpari | Handmade Crochet Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --text-main: #2D2522;
+            --text-muted: #7A6F6C;
+            --primary-button: #2D2522;
+            --accent-pink: #E88D7D;
+            --tag-bg: #FFEBE8;
+            --tag-text: #C85A48;
+            --line-color: rgba(45, 37, 34, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bubbles-container {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute; bottom: -80px;
+            background: rgba(232, 141, 125, 0.25);
+            border: 1.5px solid rgba(232, 141, 125, 0.4);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.6);
+            animation: floatUp 12s infinite linear;
+        }
+
+        .bubble:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 10s; }
+        .bubble:nth-child(2) { left: 25%; width: 25px; height: 25px; animation-duration: 14s; animation-delay: 2s; }
+        .bubble:nth-child(3) { left: 45%; width: 55px; height: 55px; animation-duration: 11s; animation-delay: 1s; }
+        .bubble:nth-child(4) { left: 65%; width: 35px; height: 35px; animation-duration: 13s; animation-delay: 4s; }
+        .bubble:nth-child(5) { left: 85%; width: 50px; height: 50px; animation-duration: 15s; animation-delay: 3s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        .floating-jalpari {
+            position: fixed; bottom: 20px; left: -80px;
+            font-size: 42px; z-index: 99; pointer-events: none;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+            animation: swimJalpari 22s infinite linear;
+        }
+
+        @keyframes swimJalpari {
+            0% { left: -80px; transform: translateY(0) rotate(5deg); }
+            25% { transform: translateY(-25px) rotate(-5deg); }
+            50% { transform: translateY(15px) rotate(5deg); }
+            75% { transform: translateY(-20px) rotate(-5deg); }
+            100% { left: 105vw; transform: translateY(0) rotate(5deg); }
+        }
+
+        .ticker-bar {
+            background-color: var(--text-main); color: #FFFFFF;
+            font-size: 13px; font-weight: 600; padding: 8px 0;
+            overflow: hidden; white-space: nowrap; letter-spacing: 0.5px;
+            position: relative; z-index: 10;
+        }
+
+        .ticker-track { display: inline-block; animation: ticker 18s linear infinite; }
+        .ticker-track span { margin-right: 50px; }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 6%; background: rgba(250, 247, 242, 0.95);
+            position: sticky; top: 0; z-index: 900;
+            backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-color);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+
+        .hamburger-btn {
+            background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-main);
+        }
+
+        .store-logo-img { height: 48px; width: auto; object-fit: contain; border-radius: 8px; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--text-main); text-decoration: none; }
+        
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+
+        .icon-btn { background: none; border: none; font-size: 20px; cursor: pointer; position: relative; color: var(--text-main); }
+        .badge-count {
+            position: absolute; top: -6px; right: -8px;
+            background: var(--tag-text); color: white; font-size: 11px;
+            font-weight: 700; width: 18px; height: 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .hero-banner-container {
+            width: 100%; max-width: 1200px; margin: 20px auto 0; padding: 0 5%;
+            position: relative; z-index: 2;
+        }
+
+        .hero-banner-img {
+            width: 100%; height: auto; max-height: 380px; object-fit: cover;
+            border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .hero-banner-text { text-align: center; padding: 25px 20px 10px; position: relative; z-index: 2; }
+        .hero-banner-text h1 { font-family: 'Playfair Display', serif; font-size: 34px; margin-bottom: 6px; }
+        .hero-banner-text p { color: var(--text-muted); font-size: 15px; }
+
+        .main-container {
+            max-width: 1200px; margin: 20px auto; padding: 0 5%;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; position: relative; z-index: 2;
+        }
+
+        .product-card {
+            background: var(--bg-card); border-radius: 18px; overflow: hidden;
+            border: 1px solid var(--line-color); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative;
+        }
+
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+        .card-img-box { position: relative; width: 100%; height: 300px; background: #F8F5F0; cursor: pointer; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .wishlist-heart-btn {
+            position: absolute; top: 15px; right: 15px; background: white; border: none;
+            border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 18px; color: #aaa; z-index: 10;
+        }
+        .wishlist-heart-btn.active { color: #E74C3C; }
+
+        .card-info { padding: 20px; }
+        .card-info h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; cursor: pointer; }
+        .rating-summary { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .stars { color: #F1C40F; }
+
+        .delivery-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 600; color: #27AE60; background: #E8F8F5;
+            padding: 4px 10px; border-radius: 12px; margin-bottom: 12px;
+        }
+
+        .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .current-price { font-size: 20px; font-weight: 700; }
+        .compared-price { font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+        .discount-badge { background: var(--tag-bg); color: var(--tag-text); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; }
+
+        .drawer {
+            position: fixed; top: 0; width: 380px; height: 100%;
+            background: white; box-shadow: -5px 0 25px rgba(0,0,0,0.15); z-index: 2500;
+            transition: all 0.3s ease; display: flex; flex-direction: column;
+        }
+        .drawer.right-drawer { right: -400px; }
+        .drawer.right-drawer.open { right: 0; }
+        .drawer.left-drawer { left: -400px; }
+        .drawer.left-drawer.open { left: 0; }
+
+        .drawer-header { padding: 20px; border-bottom: 1px solid var(--line-color); display: flex; justify-content: space-between; align-items: center; }
+        .drawer-body { padding: 20px; flex: 1; overflow-y: auto; }
+
+        .menu-list { list-style: none; }
+        .menu-item { border-bottom: 1px solid var(--line-color); }
+        .menu-item-btn { width: 100%; text-align: left; padding: 15px 0; background: none; border: none; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--text-main); }
+        .submenu { list-style: none; padding-left: 15px; display: none; padding-bottom: 10px; }
+        .submenu.open { display: block; }
+        .submenu-item { padding: 8px 0; font-size: 14px; color: var(--text-muted); cursor: pointer; }
+        .submenu-item:hover { color: var(--accent-pink); }
+
+        .pdp-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .pdp-modal { background: var(--bg-card); width: 100%; max-width: 950px; max-height: 90vh; border-radius: 20px; overflow-y: auto; position: relative; padding: 30px; }
+        .close-pdp-btn { position: absolute; top: 20px; right: 20px; background: #EEE; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; z-index: 20; }
+        .pdp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+        .pdp-slider-box { position: relative; width: 100%; height: 380px; border-radius: 14px; overflow: hidden; background: #F4E3E3; }
+        .pdp-slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease-in-out; }
+        .pdp-slide-item { min-width: 100%; height: 100%; position: relative; overflow: hidden; cursor: zoom-in; user-select: none; }
+        .pdp-zoom-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; pointer-events: none; }
+        .pdp-slide-item.is-zoomed { cursor: zoom-out; }
+        .pdp-slide-item.is-zoomed .pdp-zoom-img { transform: scale(2.2); }
+
+        .dim-badge { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background: rgba(45, 37, 34, 0.85); color: #FFF; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; pointer-events: none; }
+        .arrow-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 15; }
+        .arrow-btn.prev { left: 10px; } .arrow-btn.next { right: 10px; }
+
+        .info-block { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line-color); }
+        .info-block h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 10px; }
+        .info-list { list-style-type: none; font-size: 13px; color: var(--text-muted); }
+        .info-list li { margin-bottom: 6px; position: relative; padding-left: 18px; }
+        .info-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent-pink); font-weight: bold; }
+
+        .terms-box { background: #FAF7F2; padding: 18px; border-radius: 12px; border: 1px solid var(--line-color); margin-top: 20px; }
+        .terms-box h5 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .terms-box ul { list-style-type: disc; padding-left: 18px; font-size: 12px; color: var(--text-muted); }
+
+        .reviews-container { margin-top: 35px; border-top: 1px solid var(--line-color); padding-top: 25px; }
+        .review-card { background: #FAF7F2; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        .review-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+        .review-img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+
+        .add-review-form { background: #FFF; border: 1px solid var(--line-color); padding: 20px; border-radius: 12px; margin-top: 20px; }
+        .add-review-form input, .add-review-form textarea, .add-review-form select { width: 100%; padding: 10px; margin-top: 8px; margin-bottom: 12px; border: 1px solid #CCC; border-radius: 8px; }
+
+        .cart-item, .wishlist-item { display: flex; gap: 15px; margin-bottom: 18px; border-bottom: 1px dashed var(--line-color); padding-bottom: 15px; align-items: center; }
+        .cart-item img, .wishlist-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; }
+        .qty-controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        .qty-btn { background: #EEE; border: none; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+        .drawer-footer { padding: 20px; border-top: 1px solid var(--line-color); background: #FAF7F2; }
+        .checkout-btn { width: 100%; background: #27AE60; color: white; border: none; padding: 14px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; }
+
+        .checkout-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); display: none; justify-content: center; align-items: center; z-index: 3000; padding: 20px; }
+        .checkout-box { background: white; width: 100%; max-width: 500px; border-radius: 20px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .checkout-box input, .checkout-box textarea { width: 100%; padding: 12px; margin-top: 6px; margin-bottom: 14px; border: 1px solid #CCC; border-radius: 8px; font-size: 14px; }
+        
+        .instagram-btn {
+            display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white; text-decoration: none; padding: 12px 20px; border-radius: 30px; font-weight: 600; margin-top: 10px;
+        }
+
+        .card-actions { display: flex; gap: 10px; }
+        .btn-secondary { background: #F3EFEA; color: var(--text-main); border: none; padding: 12px 16px; border-radius: 25px; font-weight: 600; font-size: 13px; cursor: pointer; flex: 1; text-align: center;}
+        .btn-primary { background: var(--primary-button); color: white; border: none; padding: 12px 16px; border-radius: 25px; font-weight: 600; font-size: 13px; cursor: pointer; flex: 1; text-align: center;}
+
+        @media (max-width: 768px) {
+            .pdp-grid { grid-template-columns: 1fr; }
+            .drawer { width: 100%; }
+            .drawer.right-drawer { right: -100%; }
+            .drawer.left-drawer { left: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles-container">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    </div>
+
+    <div class="floating-jalpari" title="Jalpari Floating">🧜‍♀️</div>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span>✨ FREE SHIPPING ON ORDERS ABOVE ₹499 ✨</span>
+            <span>🌸 100% HANDMADE CROCHET WITH LOVE 🌸</span>
+            <span>✨ FREE SHIPPING ON ORDERS ABOVE ₹499 ✨</span>
+            <span>🌸 100% HANDMADE CROCHET WITH LOVE 🌸</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="hamburger-btn" onclick="openDrawer('navDrawer')" title="Open Menu">☰</button>
+            <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="https://i.ibb.co/7tLHfdMC/IMG-20260817-124636.jpg" alt="Jalpari Logo" class="store-logo-img">
+                <span class="logo-text">Jalpari</span>
+            </a>
+        </div>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="openDrawer('wishlistDrawer')" title="Wishlist">
+                ❤️ <span class="badge-count" id="wishlistCount">0</span>
+            </button>
+            <button class="icon-btn" onclick="openDrawer('cartDrawer')" title="Cart">
+                🛒 <span class="badge-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="hero-banner-container">
+        <img src="https://i.ibb.co/XZ1bzxM7/FOREVER-BOUQUETS.png" alt="Forever Bouquets Banner" class="hero-banner-img">
+    </div>
+
+    <div class="hero-banner-text">
+        <h1 id="categoryHeading">Welcome to Jalpari</h1>
+        <p id="categoryDesc">Explore our exclusive collection of handmade crochet creations.</p>
+    </div>
+
+    <div class="main-container" id="productGrid"></div>
+
+    <div class="drawer left-drawer" id="navDrawer">
+        <div class="drawer-header">
+            <h3>Categories</h3>
+            <button class="icon-btn" onclick="closeDrawer('navDrawer')">✕</button>
+        </div>
+        <div class="drawer-body">
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <button class="menu-item-btn" onclick="showAllProducts()">Menu (All Products)</button>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-item-btn" onclick="toggleSubmenu('crochetSubmenu')">
+                        Crochet Products <span>▾</span>
+                    </button>
+                    <ul class="submenu" id="crochetSubmenu">
+                        <li class="submenu-item" onclick="filterCategory('pots', 'Crochet Pots Collection')">1. Crochet Pots</li>
+                        <li class="submenu-item" onclick="filterCategory('bagcharms', 'Bag Charms Collection')">2. Bag Charms</li>
+                        <li class="submenu-item" onclick="filterCategory('godidols', 'God Idols Collection')">3. God Idols</li>
+                        <li class="submenu-item" onclick="filterCategory('hairaccessories', 'Hair Accessories Collection')">4. Crochet Hair Accessories</li>
+                        <li class="submenu-item" onclick="showEmptyCategory('Plushies')">5. Plushies</li>
+                        <li class="submenu-item" onclick="showEmptyCategory('Scrunchies')">6. Scrunchies</li>
+                        <li class="submenu-item" onclick="showEmptyCategory('Bows')">7. Bows</li>
+                        <li class="submenu-item" onclick="filterCategory('carhangings', 'Car Hangings Collection')">8. Car Hangings</li>
+                        <li class="submenu-item" onclick="filterCategory('crochetcharacters', 'Crochet Characters Collection')">9. Crochet Characters</li>
+                        <li class="submenu-item" onclick="filterCategory('bouquet', 'Crochet Bouquet Collection')">10. Bouquet</li>
+                        <li class="submenu-item" onclick="filterCategory('crochetbags', 'Crochet Bags Collection')">11. Crochet Bags</li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-item-btn" onclick="toggleSubmenu('jewellerySubmenu')">
+                        Jewellery <span>▾</span>
+                    </button>
+                    <ul class="submenu" id="jewellerySubmenu">
+                        <li class="submenu-item" onclick="showEmptyCategory('Earrings')">1. Earrings</li>
+                        <li class="submenu-item" onclick="showEmptyCategory('Necklace')">2. Necklace</li>
+                        <li class="submenu-item" onclick="showEmptyCategory('Rings')">3. Rings</li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-item-btn" onclick="closeDrawer('navDrawer'); openDrawer('wishlistDrawer');">Wishlist ❤️</button>
+                </li>
+                <li class="menu-item">
+                    <button class="menu-item-btn" onclick="closeDrawer('navDrawer'); openDrawer('contactDrawer');">Contact Us 📞</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="drawer right-drawer" id="contactDrawer">
+        <div class="drawer-header">
+            <h3>Contact Us</h3>
+            <button class="icon-btn" onclick="closeDrawer('contactDrawer')">✕</button>
+        </div>
+        <div class="drawer-body" style="text-align: center; padding-top: 40px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📞</div>
+            <h4>Call or WhatsApp Us</h4>
+            <p style="font-size: 18px; font-weight: 700; margin: 10px 0;">+91 9118048796</p>
+            
+            <hr style="margin: 30px 0; border: none; border-top: 1px solid var(--line-color);">
+            
+            <h4>Follow Us On Instagram</h4>
+            <a href="https://www.instagram.com/jalpari.i?igsh=MXZxeHVuMXQ3MzYxMA==" target="_blank" class="instagram-btn">
+                <span>📷</span> @jalpari.i
+            </a>
+        </div>
+    </div>
+
+    <div class="pdp-overlay" id="pdpOverlay">
+        <div class="pdp-modal">
+            <button class="close-pdp-btn" onclick="closePDP()">✕</button>
+            <div class="pdp-grid">
+                <div>
+                    <div class="pdp-slider-box">
+                        <button class="arrow-btn prev" onclick="navigatePdpSlide(-1)">&#10094;</button>
+                        <button class="arrow-btn next" onclick="navigatePdpSlide(1)">&#10095;</button>
+                        <div class="pdp-slides-wrapper" id="pdpSlidesWrapper"></div>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 6px;">💡 Double click on image to zoom in/out</div>
+                </div>
+                <div>
+                    <h2 id="pdpTitle" style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px;">Product Title</h2>
+                    <div class="rating-summary"><span class="stars">★★★★★</span> <span id="pdpRatingText">5.0 / 5</span></div>
+                    
+                    <div class="delivery-tag" id="pdpDeliveryTag">🚚 Expected Delivery: </div>
+
+                    <div class="price-row" style="margin: 15px 0;">
+                        <span class="current-price" id="pdpPrice">₹0</span>
+                        <span class="compared-price" id="pdpOldPrice">₹0</span>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;" id="pdpAddToCartBtn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <h4>Product Description</h4>
+                <ul class="info-list" id="pdpDescList"></ul>
+            </div>
+
+            <div class="info-block">
+                <h4>Crochet Care Tips</h4>
+                <ul class="info-list">
+                    <li>Hand wash gently with cold water and mild detergent.</li>
+                    <li>Do not bleach or use harsh chemicals.</li>
+                    <li>Avoid machine washing or tumble drying.</li>
+                    <li>Gently squeeze out excess water—do not wring.</li>
+                    <li>Lay flat to air dry in the shade.</li>
+                    <li>Keep away from direct heat and prolonged sunlight.</li>
+                    <li>Store in a clean, dry place when not in use.</li>
+                    <li>Handle with care to maintain its shape and beauty.</li>
+                </ul>
+                <p style="font-size: 12px; font-style: italic; color: var(--accent-pink); margin-top: 10px;">
+                    With proper care, your handmade Jalpari creation will stay beautiful for years.
+                </p>
+            </div>
+
+            <div class="terms-box">
+                <h5>Terms & Conditions</h5>
+                <ul>
+                    <li><strong>No Cash on Delivery (COD):</strong> We process prepaid orders exclusively to avoid custom handcrafting losses.</li>
+                    <li><strong>Exchange Only Policy:</strong> Returns and monetary refunds are not permitted. Items can only be exchanged with the exact same product/price in case of physical defect during delivery.</li>
+                </ul>
+            </div>
+
+            <div class="reviews-container">
+                <h4 style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 15px;">Customer Reviews & Photos</h4>
+                <div id="reviewsList"></div>
+
+                <div class="add-review-form">
+                    <h5>Write a Review & Upload Photo</h5>
+                    <input type="text" id="reviewAuthor" placeholder="Your Name">
+                    <select id="reviewRating">
+                        <option value="5">★★★★★ (5 Star)</option>
+                        <option value="4">★★★★☆ (4 Star)</option>
+                    </select>
+                    <textarea id="reviewText" rows="3" placeholder="Write feedback..."></textarea>
+                    <label style="font-size: 12px;">Attach Photo:</label>
+                    <input type="file" id="reviewPhotoInput" accept="image/*">
+                    <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="submitReview()">Submit Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="drawer right-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>Your Shopping Cart</h3>
+            <button class="icon-btn" onclick="closeDrawer('cartDrawer')">✕</button>
+        </div>
+        <div class="drawer-body" id="cartDrawerBody"></div>
+        <div class="drawer-footer">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin-bottom: 15px;">
+                <span>Total Amount:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout ➔</button>
+        </div>
+    </div>
+
+    <div class="drawer right-drawer" id="wishlistDrawer">
+        <div class="drawer-header">
+            <h3>Your Wishlist</h3>
+            <button class="icon-btn" onclick="closeDrawer('wishlistDrawer')">✕</button>
+        </div>
+        <div class="drawer-body" id="wishlistDrawerBody"></div>
+    </div>
+
+    <div class="checkout-modal-overlay" id="checkoutModal">
+        <div class="checkout-box">
+            <button class="close-pdp-btn" onclick="closeCheckout()">✕</button>
+            <div id="checkoutFormSection">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 24px;">Delivery Details</h3>
+                
+                <label style="font-size: 12px; font-weight: 600;">Full Name:</label>
+                <input type="text" id="custName" placeholder="Enter full name" required>
+
+                <label style="font-size: 12px; font-weight: 600;">Phone Number:</label>
+                <input type="tel" id="custPhone" placeholder="Enter 10-digit mobile number" required>
+
+                <label style="font-size: 12px; font-weight: 600;">Pincode:</label>
+                <input type="text" id="custPincode" placeholder="Enter 6-digit Pincode" required>
+
+                <label style="font-size: 12px; font-weight: 600;">Full Delivery Address:</label>
+                <textarea id="custAddress" rows="3" placeholder="House/Flat No., Building, Street Area, Landmark" required></textarea>
+
+                <div style="margin: 10px 0 15px; padding: 12px; background: #FAF7F2; border-radius: 10px; display: flex; justify-content: space-between;">
+                    <span>Total Amount Payable:</span>
+                    <strong id="checkoutGrandTotal" style="font-size: 18px; color: #27AE60;">₹0</strong>
+                </div>
+
+                <div class="terms-box" style="margin-bottom: 15px;">
+                    <h5 style="color: #C85A48;">Order Terms & Conditions:</h5>
+                    <ul>
+                        <li>We strictly do not offer Cash on Delivery (COD).</li>
+                        <li>Returns are not accepted. Only same-item exchange permitted.</li>
+                    </ul>
+                </div>
+
+                <button class="checkout-btn" onclick="proceedToPayment()">Pay Now via UPI 🔒</button>
+            </div>
+
+            <div id="orderSuccessMsg" style="display:none; text-align:center; padding: 20px 0;">
+                <div style="font-size: 60px;">🧜‍♀️</div>
+                <h2 style="color: #27AE60; font-family: 'Playfair Display', serif; margin-top: 10px;">Thank you for buying from JALPARI!</h2>
+                <p style="font-size: 14px; color: var(--text-muted); margin-top: 10px;">Your order has been recorded. We will contact you soon for dispatch updates.</p>
+                <button class="btn-secondary" style="margin-top: 25px; width: 100%;" onclick="closeCheckout()">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardBullets = [
+            "100% Handmade with premium-quality yarn",
+            "Carefully crafted, stitch by stitch",
+            "Lightweight, durable & perfect for you or thoughtful gifting",
+            "Every piece is unique and made with love",
+            "For any customization in color, size, design, or special requests, connect with us on @jalpari.i or 9118048796."
+        ];
+
+        const products = {
+            1: { id: 1, category: "pots", categories: ["pots"], title: "Daisy Crochet Flower Pot", price: 449, oldPrice: 898, images: [{ src: "https://i.ibb.co/W4nCC725/file-000000002c748208986bda7740fbe001.png" }, { src: "https://i.ibb.co/YMq7Zyc/1787022307843.png" }], bullets: standardBullets, rating: "4.9 / 5", reviews: [] },
+            2: { id: 2, category: "pots", categories: ["pots"], title: "Evil Eye Crochet Flower Pot", price: 449, oldPrice: 898, images: [{ src: "https://i.ibb.co/21jtkJdY/1787019816232.png" }, { src: "https://i.ibb.co/cX227wKM/1787022620184.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            3: { id: 3, category: "pots", categories: ["pots"], title: "3 Tulip Crochet Flower Pot", price: 499, oldPrice: 999, images: [{ src: "https://i.ibb.co/vCNVZph3/1000190636-cinematic-grade.jpg" }, { src: "https://i.ibb.co/RGm0vgfG/1787020073231.png", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/JF0mhPqf/1787022167593.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            4: { id: 4, category: "pots", categories: ["pots"], title: "Heart in Tulip Crochet Flower Pot", price: 449, oldPrice: 898, images: [{ src: "https://i.ibb.co/gLpBJFzg/file-00000000f3608208965dc7835e84d92f.png" }, { src: "https://i.ibb.co/sJkkM49M/IMG-20260817-WA0008.jpg", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/8GSbQdL/1787019761973.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            5: { id: 5, category: "pots", categories: ["pots"], title: "Flamingo Pink Rose Crochet Flower Pot", price: 399, oldPrice: 798, images: [{ src: "https://i.ibb.co/gLtfgSyj/1787020130549.png" }, { src: "https://i.ibb.co/PHfWTgm/file-00000000b36482088ac9b47293f4eed9.png", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/qMH4yf1r/file-00000000b63c8211adc7f2be43f7db3d.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            6: { id: 6, category: "pots", categories: ["pots"], title: "Sunflower Crochet Flower Pot", price: 399, oldPrice: 798, images: [{ src: "https://i.ibb.co/FLPcfw4y/file-0000000016b882118c2781474b415f72.png" }, { src: "https://i.ibb.co/dsqX61fr/1787019884162.png", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/N2Z5YNts/1786953945376.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            7: { id: 7, category: "pots", categories: ["pots"], title: "Baby Pink Rose Crochet Flower Pot", price: 399, oldPrice: 798, images: [{ src: "https://i.ibb.co/xSgHKP7p/file-000000005f508208ac50930129bf3037.png" }, { src: "https://i.ibb.co/Mk3JHybp/1787019940357.png", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/VcTr9rTY/1786953790933.png" }], bullets: standardBullets, rating: "4.9 / 5", reviews: [] },
+            8: { id: 8, category: "pots", categories: ["pots"], title: "Red Rose Crochet Flower Pot", price: 399, oldPrice: 798, images: [{ src: "https://i.ibb.co/jFRhZGj/IMG-20260817-WA0012.jpg" }, { src: "https://i.ibb.co/tpQSZYZ1/file-00000000159082119ce90520f081594a.png", dim: "📏 6.5 inches length × 3 inches width" }, { src: "https://i.ibb.co/8D2CVrnn/1787113003591.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            9: { id: 9, category: "bagcharms", categories: ["bagcharms"], title: "Maroon Tulip Bagcharm", price: 199, oldPrice: 398, images: [{ src: "https://i.ibb.co/952kBNx/Screenshot-2026-08-20-10-44-19-90-99c04817c0de5652397fc8b56c3b3817.jpg" }, { src: "https://i.ibb.co/G3VnjQWy/Screenshot-2026-08-20-10-44-16-12-99c04817c0de5652397fc8b56c3b3817.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            10: { id: 10, category: "bagcharms", categories: ["bagcharms"], title: "Daisy Flower Bagcharm", price: 129, oldPrice: 258, images: [{ src: "https://i.ibb.co/Fqc0KtQH/IMG-1405.avif" }, { src: "https://i.ibb.co/sJXmf4m3/IMG-1300.avif" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            11: { id: 11, category: "bagcharms", categories: ["bagcharms"], title: "Sunflower Bagcharm", price: 129, oldPrice: 258, images: [{ src: "https://i.ibb.co/Dgb4Q584/IMG-1418.avif" }, { src: "https://i.ibb.co/LDbPLNKq/IMG-1305.avif" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            12: { id: 12, category: "bagcharms", categories: ["bagcharms"], title: "Strawberry Daisy Bagcharm", price: 199, oldPrice: 398, images: [{ src: "https://i.ibb.co/BHXx8Q7T/IMG-1421.avif" }, { src: "https://i.ibb.co/nqN8P2jy/IMG-1387.avif" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            13: { id: 13, category: "bouquet", categories: ["bouquet"], title: "Kitty Blossom Bouquet", price: 2000, oldPrice: 3999, images: [{ src: "https://i.ibb.co/nFLBqkZ/IMG-4628.jpg" }, { src: "https://i.ibb.co/6cLfJ1QC/IMG-4627.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            14: { id: 14, category: "bouquet", categories: ["bouquet"], title: "Rose and Lily Bouquet", price: 2000, oldPrice: 3999, images: [{ src: "https://i.ibb.co/wNPC6DVX/IMG-4513.jpg" }, { src: "https://i.ibb.co/1YP7FgWp/IMG-4510.jpg" }, { src: "https://i.ibb.co/QvRZLZV6/IMG-4513.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            15: { id: 15, category: "hairaccessories", categories: ["hairaccessories"], title: "Crochet Sunflower Granny Square Bandana", price: 499, oldPrice: 499, images: [{ src: "https://i.ibb.co/21nGTNVH/IMG-3290.jpg" }, { src: "https://i.ibb.co/KjjyjMKt/IMG-3289.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            16: { id: 16, category: "carhangings", categories: ["carhangings", "crochetcharacters"], title: "Crochet Spiderman Car Hanging", price: 349, oldPrice: 698, images: [{ src: "https://i.ibb.co/tpQzks0R/IMG-4667.jpg" }, { src: "https://i.ibb.co/JW6PKv1z/IMG-4670.jpg" }, { src: "https://i.ibb.co/LD4tLdv1/IMG-20260820-110811.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            17: { id: 17, category: "godidols", categories: ["godidols"], title: "Handmade Crochet Jagannath Ji", price: 800, oldPrice: 1699, images: [{ src: "https://i.ibb.co/5hg9L0CY/IMG-3586.jpg" }, { src: "https://i.ibb.co/7x0KscKR/IMG-3581.jpg" }, { src: "https://i.ibb.co/ZzWHY5zs/IMG-20260820-113329.png" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            18: { id: 18, category: "crochetbags", categories: ["crochetbags"], title: "Crochet Plushie Sling Bag", price: 1199, oldPrice: 1999, images: [{ src: "https://i.ibb.co/zHtxTCwv/Screenshot-2026-08-21-09-41-43-17-99c04817c0de5652397fc8b56c3b3817.jpg" }, { src: "https://i.ibb.co/pvNQRvF0/Screenshot-2026-08-21-09-41-46-00-99c04817c0de5652397fc8b56c3b3817.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] },
+            19: { id: 19, category: "crochetbags", categories: ["crochetbags"], title: "Handmade 3D Crochet Lily Bag", price: 2500, oldPrice: 4999, images: [{ src: "https://i.ibb.co/Z1Ycsd04/IMG-4369.jpg" }, { src: "https://i.ibb.co/p6jWGLVk/IMG-4367.jpg" }, { src: "https://i.ibb.co/TBjgVp7m/IMG-4381.jpg" }], bullets: standardBullets, rating: "5.0 / 5", reviews: [] }
+        };
+
+        let cart = {}, wishlist = new Set(), currentPdpId = null, currentPdpSlideIndex = 0;
+
+        function getEstimatedDeliveryDate(category) {
+            const today = new Date();
+            // 12 days for crochet, 6 days for other items
+            const isCrochet = category ? (category.toLowerCase().includes('crochet') || category.toLowerCase() === 'pots' || category.toLowerCase() === 'bagcharms' || category.toLowerCase() === 'godidols' || category.toLowerCase() === 'hairaccessories' || category.toLowerCase() === 'carhangings' || category.toLowerCase() === 'crochetcharacters' || category.toLowerCase() === 'bouquet' || category.toLowerCase() === 'crochetbags') : true;
+            const daysToAdd = isCrochet ? 12 : 6;
+            
+            today.setDate(today.getDate() + daysToAdd);
+            const options = { day: 'numeric', month: 'long' };
+            return today.toLocaleDateString('en-US', options);
+        }
+
+        function renderProducts(filterCat = null) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            let count = 0;
+            for (let id in products) {
+                const prod = products[id];
+                const catList = prod.categories || [prod.category];
+                if (filterCat && !catList.includes(filterCat)) continue;
+                count++;
+                
+                const deliveryDate = getEstimatedDeliveryDate(prod.category);
+                
+                grid.innerHTML += `
+                    <div class="product-card" id="card-prod-${prod.id}">
+                        <button class="wishlist-heart-btn ${wishlist.has(prod.id) ? 'active' : ''}" id="heart-btn-${prod.id}" onclick="toggleWishlist(${prod.id})">♥</button>
+                        <div class="card-img-box" onclick="openPDP(${prod.id})">
+                            <img src="${prod.images[0].src}" class="card-img" alt="${prod.title}">
+                        </div>
+                        <div class="card-info">
+                            <h3 onclick="openPDP(${prod.id})">${prod.title}</h3>
+                            <div class="rating-summary"><span class="stars">★★★★★</span> <span>(${prod.rating})</span></div>
+                            <div class="delivery-tag">🚚 Delivery by ${deliveryDate}</div>
+                            <div class="price-row">
+                                <span class="current-price">₹${prod.price}</span>
+                                <span class="compared-price">₹${prod.oldPrice}</span>
+                                <span class="discount-badge">${prod.price < prod.oldPrice ? Math.round((1 - prod.price/prod.oldPrice)*100) + '% OFF' : 'SALE'}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-secondary" onclick="openPDP(${prod.id})">View Details</button>
+                                <button class="btn-primary" onclick="addToCart(${prod.id})">Add To Cart</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+            if(count === 0 && filterCat) {
+                showEmptyCategory(filterCat);
+            }
+        }
+
+        renderProducts();
+
+        function toggleSubmenu(id) { document.getElementById(id).classList.toggle('open'); }
+
+        function filterCategory(cat, name) {
+            closeDrawer('navDrawer');
+            document.getElementById('categoryHeading').innerText = name;
+            document.getElementById('categoryDesc').innerText = `Explore our exclusive ${name}.`;
+            renderProducts(cat);
+        }
+
+        function showAllProducts() {
+            closeDrawer('navDrawer');
+            document.getElementById('categoryHeading').innerText = 'All Products Collection';
+            document.getElementById('categoryDesc').innerText = 'Explore our exclusive collection of handmade crochet creations.';
+            renderProducts();
+        }
+
+        function showEmptyCategory(name) {
+            closeDrawer('navDrawer');
+            document.getElementById('categoryHeading').innerText = name;
+            document.getElementById('productGrid').innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                    <div style="font-size: 50px; margin-bottom: 10px;">📷</div>
+                    <h3>Image Unavailable / Empty Section</h3>
+                    <p>New items for ${name} will be added soon. Stay tuned!</p>
+                </div>`;
+        }
+
+        function toggleWishlist(id) {
+            const heartBtn = document.getElementById(`heart-btn-${id}`);
+            if (wishlist.has(id)) {
+                wishlist.delete(id); heartBtn.classList.remove('active');
+            } else {
+                wishlist.add(id); heartBtn.classList.add('active');
+            }
+            updateBadges(); renderWishlist();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlistDrawerBody');
+            if (wishlist.size === 0) {
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top: 40px;">Your wishlist is empty ❤️</p>`;
+                return;
+            }
+            let html = '';
+            wishlist.forEach(id => {
+                const prod = products[id];
+                html += `
+                    <div class="wishlist-item">
+                        <img src="${prod.images[0].src}" alt="${prod.title}">
+                        <div style="flex:1;">
+                            <h5>${prod.title}</h5>
+                            <div style="font-weight: 700;">₹${prod.price}</div>
+                            <div class="card-actions" style="margin-top: 6px;">
+                                <button class="btn-primary" style="padding: 4px 10px; font-size: 11px;" onclick="addToCart(${prod.id}); toggleWishlist(${prod.id});">Move to Cart</button>
+                                <button class="btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="toggleWishlist(${prod.id})">Remove</button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateBadges(); renderCart(); openDrawer('cartDrawer'); }
+        function updateCartQty(id, delta) { if (cart[id]) { cart[id] += delta; if (cart[id] <= 0) delete cart[id]; } updateBadges(); renderCart(); }
+        function calculateCartTotal() { let total = 0; for (let id in cart) total += products[id].price * cart[id]; return total; }
+
+        function renderCart() {
+            const container = document.getElementById('cartDrawerBody');
+            const totalEl = document.getElementById('cartTotal');
+            if (Object.keys(cart).length === 0) {
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top: 40px;">Your cart is empty 🛒</p>`;
+                totalEl.innerText = `₹0`; return;
+            }
+            let html = '';
+            for (let id in cart) {
+                const prod = products[id]; html += `
+                    <div class="cart-item">
+                        <img src="${prod.images[0].src}" alt="${prod.title}">
+                        <div style="flex:1;">
+                            <h5>${prod.title}</h5>
+                            <div style="font-weight:700;">₹${prod.price * cart[id]}</div>
+                            <div style="font-size: 11px; color: #27AE60;">Est. Delivery: ${getEstimatedDeliveryDate(prod.category)}</div>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="updateCartQty(${id}, -1)">-</button>
+                                <span>${cart[id]}</span>
+                                <button class="qty-btn" onclick="updateCartQty(${id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button style="background:none; border:none; cursor:pointer;" onclick="updateCartQty(${id}, -${cart[id]})">🗑️</button>
+                    </div>`;
+            }
+            container.innerHTML = html; totalEl.innerText = `₹${calculateCartTotal()}`;
+        }
+
+        function updateBadges() {
+            let totalCartItems = 0; for (let id in cart) totalCartItems += cart[id];
+            document.getElementById('cartCount').innerText = totalCartItems;
+            document.getElementById('wishlistCount').innerText = wishlist.size;
+        }
+
+        function openDrawer(id) { document.getElementById(id).classList.add('open'); }
+        function closeDrawer(id) { document.getElementById(id).classList.remove('open'); }
+
+        function openPDP(id) {
+            currentPdpId = id; const prod = products[id];
+            document.getElementById('pdpTitle').innerText = prod.title;
+            document.getElementById('pdpPrice').innerText = `₹${prod.price}`;
+            document.getElementById('pdpOldPrice').innerText = `₹${prod.oldPrice}`;
+            document.getElementById('pdpRatingText').innerText = prod.rating;
+            document.getElementById('pdpDeliveryTag').innerText = `🚚 Expected Delivery: ${getEstimatedDeliveryDate(prod.category)}`;
+            document.getElementById('pdpDescList').innerHTML = prod.bullets.map(b => `<li>${b}</li>`).join('');
+
+            const wrapper = document.getElementById('pdpSlidesWrapper');
+            currentPdpSlideIndex = 0; wrapper.style.transform = `translateX(0)`;
+            wrapper.innerHTML = prod.images.map(imgObj => `
+                <div class="pdp-slide-item" ondblclick="toggleZoom(this)">
+                    <img src="${imgObj.src}" class="pdp-zoom-img">
+                    ${imgObj.dim ? `<div class="dim-badge">${imgObj.dim}</div>` : ''}
+                </div>`).join('');
+
+            document.getElementById('pdpAddToCartBtn').onclick = function() { addToCart(id); closePDP(); };
+            renderReviews(id); document.getElementById('pdpOverlay').style.display = 'flex';
+        }
+
+        function closePDP() { document.getElementById('pdpOverlay').style.display = 'none'; }
+        function navigatePdpSlide(dir) {
+            const total = products[currentPdpId].images.length;
+            currentPdpSlideIndex = (currentPdpSlideIndex + dir + total) % total;
+            document.getElementById('pdpSlidesWrapper').style.transform = `translateX(-${currentPdpSlideIndex * 100}%)`;
+            document.querySelectorAll('.pdp-slide-item').forEach(item => item.classList.remove('is-zoomed'));
+        }
+        function toggleZoom(element) { element.classList.toggle('is-zoomed'); }
+
+        function renderReviews(id) {
+            const list = document.getElementById('reviewsList');
+            const revs = products[id].reviews;
+            if (revs.length === 0) { list.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">No reviews yet.</p>`; return; }
+            list.innerHTML = revs.map(r => `
+                <div class="review-card">
+                    <div class="review-header"><span>${r.author}</span><span class="stars">${'★'.repeat(5)}</span></div>
+                    <p style="font-size: 13px; margin-top:4px;">${r.text}</p>
+                    ${r.img ? `<img src="${r.img}" class="review-img">` : ''}
+                </div>`).join('');
+        }
+
+        function submitReview() {
+            const author = document.getElementById('reviewAuthor').value.trim();
+            const text = document.getElementById('reviewText').value.trim();
+            const fileInput = document.getElementById('reviewPhotoInput');
+            if (!author || !text) { alert('Please enter name and review text.'); return; }
+            let photoUrl = (fileInput.files && fileInput.files[0]) ? URL.createObjectURL(fileInput.files[0]) : null;
+            products[currentPdpId].reviews.push({ author, text, img: photoUrl });
+            document.getElementById('reviewAuthor').value = ''; document.getElementById('reviewText').value = ''; document.getElementById('reviewPhotoInput').value = '';
+            renderReviews(currentPdpId);
+        }
+
+        function openCheckout() {
+            const total = calculateCartTotal();
+            if (total === 0) { alert('Cart is empty!'); return; }
+            document.getElementById('checkoutGrandTotal').innerText = `₹${total}`;
+            document.getElementById('checkoutFormSection').style.display = 'block';
+            document.getElementById('orderSuccessMsg').style.display = 'none';
+            document.getElementById('checkoutModal').style.display = 'flex';
+            closeDrawer('cartDrawer');
+        }
+
+        function closeCheckout() { document.getElementById('checkoutModal').style.display = 'none'; }
+
+        function proceedToPayment() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const pincode = document.getElementById('custPincode').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            if (!name || !phone || !pincode || !address) { alert('Please enter complete delivery details.'); return; }
+            const total = calculateCartTotal();
+            const upiUrl = `upi://pay?pa=dixitastha635-1@okaxis&pn=JalpariStore&am=${total}&cu=INR&tn=Order%20Payment`;
+            window.location.href = upiUrl;
+            document.getElementById('checkoutFormSection').style.display = 'none';
+            document.getElementById('orderSuccessMsg').style.display = 'block';
+            cart = {}; updateBadges(); renderCart();
+        }
+    </script>
+</body>
+</html>
